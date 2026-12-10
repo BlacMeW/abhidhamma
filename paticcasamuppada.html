@@ -44,7 +44,16 @@
         .nidana-card:hover { transform: translateY(-2px); }
         /* Column count adapts to the number of nidana in a kala group so 2-item
            groups stay centered instead of hugging the left edge. */
-        .nidana-grid { grid-template-columns: repeat(2, max-content); }
+        .nidana-grid { grid-template-columns: repeat(2, max-content); --nidana-gap: 6.5rem; }
+        /* On phones two cards plus the full gap are wider than the screen and
+           make the whole page scroll sideways, so tighten the gap and padding. */
+        @media (max-width: 639px) {
+            .nidana-grid { --nidana-gap: 4rem; padding-left: 0; padding-right: 0; }
+            /* The closing "back to the start" arrow has no room beside the last
+               card on a phone, so drop it underneath instead. */
+            .nidana-out-arrow { right: auto !important; left: 50%; top: 100%; transform: translate(-50%, 0.5rem) !important; }
+            .nidana-grid:has(.nidana-out-arrow) { padding-bottom: 6rem; }
+        }
         @media (min-width: 1024px) {
             .nidana-grid { grid-template-columns: repeat(var(--cols, 4), max-content); }
         }
@@ -215,7 +224,7 @@
     </style>
 
     <!-- SEO & Open Graph Meta Tags -->
-    <meta name="keywords" content="Abhidhamma, Buddhism, Meditation, Citta, Cetasika, Rupa, Paticcasamuppada, Dhamma, Myanmar, Burmese, အဘិဓမ္မာ, ဗုဒ္ဓဘာသာ, တရားတော်, Abhidhammattha-sangaha, အဘိဓမ္မာသင်္ဂဟကျမ်း, wunna ko, mg wunna ko">
+    <meta name="keywords" content="Abhidhamma, Buddhism, Meditation, Citta, Cetasika, Rupa, Paticcasamuppada, Dhamma, Myanmar, Burmese, အဘိဓမ္မာ, ဗုဒ္ဓဘာသာ, တရားတော်, Abhidhammattha-sangaha, အဘိဓမ္မာသင်္ဂဟကျမ်း, wunna ko, mg wunna ko">
     <meta name="author" content="Maung Wunna Ko (မောင်ဝဏ္ဏကို)">
     <meta name="publisher" content="Maung Wunna Ko (မောင်ဝဏ္ဏကို)">
     <meta name="robots" content="index, follow">
@@ -435,7 +444,7 @@
                     တယော အဒ္ဓါ, ဒွါဒသင်္ဂါနိ, ဝီသတာကာရာ, တိသန္ဓိ, စတုသင်္ခေပါ, တီဏိ ဝဋ္ဋာနိ, ဒွေ မူလာနိ စ ဝေဒိတဗ္ဗာနိ။
                 </h3>
                 <p class="text-[13px] text-slate-700 dark:text-slate-300 mt-3 font-medium border-t border-amber-200 dark:border-amber-800 pt-3">
-                    <b>တယော အဒ္ဓါ</b> - အဓ္ဓါ (၃) ပါး၊ <b>ဒွါဒသင်္ဂါနိ</b> - အင်္ဂါ (၁၂) ပါး၊ <b>ဝီသတာကာရာ</b> - အာကာရ (၂၀)၊ <b>တိသန္ဓိ</b> - သန္ဓိ (၃) ချက်၊ <b>စတုသင်္ခေပါ</b> - သင်္ခေပ (၄) ခု၊ <b>တီဏိ ဝဋ္ဋာနိ</b> - ဝဋ် (၃) ပါး၊ <b>ဒွေ မူလာနိ စ</b> - မူလ (၂) ပါး တို့ကိုလည်း၊ <b>ဝေဒိတဗ္ဗာနိ</b> - သိအပ်ကုန်၏။
+                    <b>တယော အဒ္ဓါ</b> - အဒ္ဓါ (၃) ပါး၊ <b>ဒွါဒသင်္ဂါနိ</b> - အင်္ဂါ (၁၂) ပါး၊ <b>ဝီသတာကာရာ</b> - အာကာရ (၂၀)၊ <b>တိသန္ဓိ</b> - သန္ဓိ (၃) ချက်၊ <b>စတုသင်္ခေပါ</b> - သင်္ခေပ (၄) ခု၊ <b>တီဏိ ဝဋ္ဋာနိ</b> - ဝဋ် (၃) ပါး၊ <b>ဒွေ မူလာနိ စ</b> - မူလ (၂) ပါး တို့ကိုလည်း၊ <b>ဝေဒိတဗ္ဗာနိ</b> - သိအပ်ကုန်၏။
                 </p>
             </div>
 
@@ -655,13 +664,13 @@
         let currentInterpretation = 'traditional';
         // ===== Paticcasamuppada (12 Nidana) — Abhidhammattha Sangaha Ch.8, Paticcasamuppada-naya =====
         const nidanaData = [
-            { id: 1, key: 'avijja', pali: 'Avijjā (Avijjāpaccayā saṅkhārā)', name: 'အဝိဇ္ဇာ', kala: 'atita', icon: 'fa-eye-slash', vatta: 'kilesa', paccaya: 'ဥပနိဿယ၊ အာရမ္မဏ', paccayaFull: 'အနန္တရူပနိဿယ (အတိတ်အဝိဇ္ဇာသည် ပစ္စုပ္ပန် သင်္ခါရအား အလွန်အားကြီးသော အကြောင်းအဖြစ်)၊ အာရမ္မဏ (အဝိဇ္ဇာကို အာရုံပြု၍ သင်္ခါရဖြစ်ခြင်း)',
+            { id: 1, key: 'avijja', pali: 'Avijjā (Avijjāpaccayā saṅkhārā)', name: 'အဝိဇ္ဇာ', kala: 'atita', icon: 'fa-eye-slash', vatta: 'kilesa', paccaya: 'ဥပနိဿယ၊ အာရမ္မဏ', paccayaFull: 'ပကတူပနိဿယ (အဝိဇ္ဇာသည် သင်္ခါရအား အလွန်အားကြီးသော အကြောင်းအဖြစ်)၊ အာရမ္မဏ (အဝိဇ္ဇာကို အာရုံပြု၍ သင်္ခါရဖြစ်ခြင်း)',
               desc: '<b>အဝိဇ္ဇာပစ္စယာ</b> - သစ္စာလေးပါး (ဒုက္ခ၊ သမုဒယ၊ နိရောဓ၊ မဂ်) ကို အမှန်အတိုင်း မသိခြင်း "အဝိဇ္ဇာ" ဟူသော အကြောင်းကြောင့်၊ <b>သင်္ခါရာ</b> - ကံဖြစ်စေသော (ပုညာဘိသင်္ခါရ, အပုညာဘိသင်္ခါရ, အာနေဉ္ဇာဘိသင်္ခါရ ဟူသော) သင်္ခါရတရားတို့သည် (ဖြစ်ပေါ်လာကုန်၏)။',
               hetuText: '<b>အာသဝသမုဒယာ အဝိဇ္ဇာသမုဒယော</b> - အာသဝတရားတို့ ဖြစ်ပေါ်ခြင်းကြောင့် အဝိဇ္ဇာ ဖြစ်ပေါ်လာ၏',
               phalaText: 'သင်္ခါရ (ကုသိုလ်/အကုသိုလ် စေတနာ ကံပြုမူမှုများ)',
               nirodhaText: '<b>အာသဝနိရောဓာ အဝိဇ္ဇာနိရောဓော</b> - အာသဝတရားတို့ ချုပ်ခြင်းကြောင့် အဝိဇ္ဇာ ချုပ်၏။ ဝိဇ္ဇာ/မဂ်ဉာဏ် ဖြင့် သစ္စာ ၄ ပါးကို ထိုးထွင်းသိမြင်ပါက အဝိဇ္ဇာ လုံးဝ ချုပ်ငြိမ်းသည်။',
               example: 'ခန္ဓာငါးပါးသည် အမြဲတည်တံ့သည်၊ ချမ်းသာမှုသာ ရှိသည်ဟု အမှန်တရားကို လုံးဝ နားမလည်ဘဲ အထင်မှား နေထိုင်ခြင်း — ဤအထင်မှားမှုကပင် နောက်ဆက်တွဲ ပြုမူမှုများအားလုံး၏ မူလ ဖြစ်လာသည်။', descMomentary: '<b>အဝိဇ္ဇာ (Momentary)</b> - မျက်မှောက်ကြုံတွေ့နေရသော အာရုံအပေါ်တွင် အမှန်အတိုင်း (အနိစ္စ, ဒုက္ခ, အနတ္တ ဟု) မသိမြင်ဘဲ တွေဝေမိခြင်း။', exampleMomentary: 'ဥပမာ - လှပသော ပစ္စည်းတစ်ခုကို မြင်လိုက်သောအခါ၊ ထိုအရာသည် အမြဲမတည်မြဲသော သဘောမျှသာဟု မသိဘဲ တကယ်အစစ်အမှန် ကောင်းမွန်သောအရာဟု ထင်မှတ်မိလိုက်ခြင်း။', descEka: '<b>အဝိဇ္ဇာ (Vibhanga)</b> - ထိုအကုသိုလ်စိတ်နှင့် ယှဉ်တွဲဖြစ်ပေါ်သော မောဟ (အာရုံ၏ အပြစ်ကို မသိမှု)။', exampleEka: 'ဥပမာ - လောဘမူ အကုသိုလ်စိတ်တစ်ခု ဖြစ်ပေါ်ရာတွင် ထိုစိတ်ထဲ၌ ပါဝင်နေသော မသိမှု (မောဟ)။' },
-            { id: 2, key: 'sankhara', pali: 'Saṅkhārā (Saṅkhārapaccayā viññāṇaṃ)', name: 'သင်္ခါရ', kala: 'atita', icon: 'fa-hammer', vatta: 'kamma', paccaya: 'ကမ္မ၊ ဥပနိဿယ', paccayaFull: 'နိက္ခေပ ကမ္မပစ္စည်း (အတိတ်ကံ စေတနာသည် ပဋိသန္ဓေ ဝိညာဉ်အား ကျေးဇူးပြုခြင်း)၊ အနန္တရူပနိဿယ (ဥပနိဿယပစ္စည်း)',
+            { id: 2, key: 'sankhara', pali: 'Saṅkhārā (Saṅkhārapaccayā viññāṇaṃ)', name: 'သင်္ခါရ', kala: 'atita', icon: 'fa-hammer', vatta: 'kamma', paccaya: 'ကမ္မ၊ ဥပနိဿယ', paccayaFull: 'နာနာက္ခဏိက ကမ္မပစ္စည်း (အတိတ်ကံ စေတနာသည် ပဋိသန္ဓေ ဝိညာဉ်အား ကျေးဇူးပြုခြင်း)၊ ပကတူပနိဿယ (ဥပနိဿယပစ္စည်း)',
               desc: '<b>သင်္ခါရပစ္စယာ</b> - ကံဖြစ်စေသော သင်္ခါရ ဟူသော အကြောင်းကြောင့်၊ <b>ဝိညာဏံ</b> - (ပဋိသန္ဓေဝိပါက်) ဝိညာဉ်သည် (ဖြစ်ပေါ်လာ၏)။',
               hetuText: 'အဝိဇ္ဇာ (သစ္စာလေးပါးကို မသိနားမလည်မှု)',
               phalaText: 'ဝိညာဉ် (ပဋိသန္ဓေဝိညာဉ် နှင့် ပဝတ္တိဝိပါက်ဝိညာဉ်)',
@@ -673,7 +682,7 @@
               phalaText: 'နာမ်ရုပ် (ယှဉ်ဖက်စေတသိက် နှင့် ကမ္မဇရုပ်)',
               nirodhaText: '<b>သင်္ခါရနိရောဓာ ဝိညာဏနိရောဓော</b> - သင်္ခါရ ချုပ်ခြင်းကြောင့် ပဋိသန္ဓေဝိညာဉ် ချုပ်၏။',
               example: 'ပဋိသန္ဓေဝိညာဉ်သည် အတိတ်ဘဝက ကံတစ်ခု၏ တိုက်ရိုက် အကျိုးဆက် ဖြစ်ပြီး၊ ဘဝသစ်တစ်ခု၏ ပထမဆုံး စိတ်ခဏ ဖြစ်သည် — <a href="citta_cetasikas_visual_guide.html#citta89" class="text-sky-700 dark:text-sky-300 underline decoration-dotted hover:text-sky-700 dark:text-sky-200">စိတ် (၈၉) tab</a> တွင် ဆက်လက် လေ့လာနိုင်သည်။', descMomentary: '<b>ဝိညာဉ် (Momentary)</b> - ထိုအာရုံအပေါ်တွင် အာရုံစိုက်မှု၊ သိရှိမှု (Consciousness) သည် ထိုသင်္ခါရများဖြင့် ပြည့်နှက်သွားခြင်း။', exampleMomentary: 'ဥပမာ - ထိုလှပသော ပစ္စည်းအပေါ်သို့သာ စိတ်အာရုံ အပြည့်အဝ ရောက်ရှိသွားပြီး အခြားအရာများကို သတိမထားမိတော့ခြင်း။', descEka: '<b>ဝိညာဉ် (Vibhanga)</b> - အာရုံကို သိသော ထိုအကုသိုလ်စိတ် ကိုယ်တိုင် (ဝိညာဉ်)။', exampleEka: 'ဥပမာ - လောဘမူစိတ်၏ သိမှု သဘော။' },
-            { id: 4, key: 'namarupa', pali: 'Nāma-rūpa (Nāmarūpapaccayā saḷāyatanaṃ)', name: 'နာမ်ရုပ်', kala: 'paccuppanna', icon: 'fa-yin-yang', vatta: 'vipaka', paccaya: 'သဟဇာတ၊ ပုရေဇာတ၊ ဣန္ဒြိယ', paccayaFull: 'သဟဇာတ (နာမ်စေတသိက်များက မနာယတနအား ကျေးဇူးပြုခြင်း)၊ ပုရေဇာတ/ဣန္ဒြိယ (မဟာဘုတ်ရုပ်များက ပသာဒရုပ် သဠာယတနအား ကျေးဇူးပြုခြင်း)',
+            { id: 4, key: 'namarupa', pali: 'Nāma-rūpa (Nāmarūpapaccayā saḷāyatanaṃ)', name: 'နာမ်ရုပ်', kala: 'paccuppanna', icon: 'fa-yin-yang', vatta: 'vipaka', paccaya: 'သဟဇာတ၊ ပုရေဇာတ၊ ဣန္ဒြိယ', paccayaFull: 'သဟဇာတ (နာမ်စေတသိက်များက မနာယတနအား ကျေးဇူးပြုခြင်း)၊ သဟဇာတ/နိဿယ (မဟာဘုတ်ရုပ်များက ပသာဒရုပ် အာယတနတို့အား)၊ ဣန္ဒြိယ (ရူပဇီဝိတက ပသာဒရုပ်တို့အား)၊ ပုရေဇာတ (ဟဒယဝတ္ထုက မနာယတနအား ကျေးဇူးပြုခြင်း)',
               desc: '<b>နာမရူပပစ္စယာ</b> - (ဝိညာဉ်နှင့် အတူဖြစ်သော) နာမ်ရုပ် ဟူသော အကြောင်းကြောင့်၊ <b>သဠာယတနံ</b> - အာယတနခြောက်ပါးတို့သည် (ဖြစ်ပေါ်လာကုန်၏)။',
               hetuText: 'ဝိညာဉ် (ပဋိသန္ဓေဝိညာဉ်)',
               phalaText: 'သဠာယတန (ဒွါရ ၆ ပါး - စက္ခု၊ သောတ၊ ဃာန၊ ဇိဝှါ၊ ကာယ၊ မန)',
@@ -685,13 +694,13 @@
               phalaText: 'ဖဿ (အာရုံနှင့် ဣန္ဒြေ ထိတွေ့မှု)',
               nirodhaText: '<b>နာမရူပနိရောဓာ သဠာယတနနိရောဓော</b> - နာမ်ရုပ် ချုပ်ခြင်းကြောင့် သဠာယတန ချုပ်၏။',
               example: 'ကိုယ်ဝန်ရှိစဉ် ခန္ဓာကိုယ်တွင်း မျက်စိ၊ နား စသော ဣန္ဒြေအင်္ဂါများ တဖြည်းဖြည်း ပြည့်စုံ ဖွံ့ဖြိုးလာခြင်း။', descMomentary: '<b>သဠာယတန (Momentary)</b> - အာရုံခံ အင်္ဂါများ (မျက်စိ၊ နား၊ စသည်) သည် ထိုအာရုံကို ဖမ်းယူရန် အပြည့်အဝ ပွင့်ဟလာခြင်း။', exampleMomentary: 'ဥပမာ - ထိုပစ္စည်းကို ပိုမို သေချာစွာ ကြည့်ရှုခြင်း (စက္ခုဒွါရ)၊ ထိုပစ္စည်းနှင့် ပတ်သက်သည့် အသံများကို နားစွင့်ခြင်း။', descEka: '<b>သဠာယတန (Vibhanga)</b> - ထိုအကုသိုလ်စိတ် (မနာယတန) ကိုယ်တိုင်နှင့် အာရုံကို ယူသော အခြေခံအင်္ဂါ။', exampleEka: 'ဥပမာ - ထိုစိတ်ခဏတွင် အာရုံကို လက်ခံယူသော မနာယတန။' },
-            { id: 6, key: 'phassa', pali: 'Phassa (Phassapaccayā vedanā)', name: 'ဖဿ', kala: 'paccuppanna', icon: 'fa-hand-pointer', vatta: 'vipaka', paccaya: 'သဟဇာတ၊ ဥပနိဿယ', paccayaFull: 'သဟဇာတ (ဖဿ စေတသိက်သည် အတူဖြစ်သော ဝေဒနာအား)၊ ဥပနိဿယ၊ အာဟာရ၊ ဣန္ဒြိယ',
+            { id: 6, key: 'phassa', pali: 'Phassa (Phassapaccayā vedanā)', name: 'ဖဿ', kala: 'paccuppanna', icon: 'fa-hand-pointer', vatta: 'vipaka', paccaya: 'သဟဇာတ၊ ဥပနိဿယ', paccayaFull: 'သဟဇာတ (ဖဿ စေတသိက်သည် အတူဖြစ်သော ဝေဒနာအား)၊ ဥပနိဿယ၊ အာဟာရ',
               desc: '<b>ဖဿပစ္စယာ</b> - ဖဿ (တွေ့ထိမှု) ဟူသော အကြောင်းကြောင့်၊ <b>ဝေဒနာ</b> - ဝေဒနာ (ခံစားမှု) သည် (ဖြစ်ပေါ်လာ၏)။',
               hetuText: 'သဠာယတန (အာယတန ၆ ပါး)',
               phalaText: 'ဝေဒနာ (သုခ၊ ဒုက္ခ၊ ဥပေက္ခာ ခံစားမှု)',
               nirodhaText: '<b>သဠာယတနနိရောဓာ ဖဿနိရောဓော</b> - သဠာယတန ချုပ်ခြင်းကြောင့် ဖဿ ချုပ်၏။',
               example: 'မျက်စိ + အဆင်း + စက္ခုဝိညာဉ် (၃) ခု တွေ့ဆုံသောအခါ "မြင်ခြင်း ထိတွေ့မှု" ဖြစ်ပေါ်လာခြင်း — <a href="citta_cetasikas_visual_guide.html#cetasika" class="text-sky-700 dark:text-sky-300 underline decoration-dotted hover:text-sky-700 dark:text-sky-200">စေတသိက် tab</a> ရှိ "ဖဿ" ကို ကြည့်ပါ။', descMomentary: '<b>ဖဿ (Momentary)</b> - အာရုံ၊ အာရုံခံအင်္ဂါ၊ နှင့် ဝိညာဉ်တို့ အပြည့်အဝ ထိတွေ့ဆုံစည်းမိခြင်း။', exampleMomentary: 'ဥပမာ - ပစ္စည်းကို လက်ဖြင့် ကိုင်တွယ်ကြည့်လိုက်သောအခါ သို့မဟုတ် မျက်စိဖြင့် သေချာစွာ မြင်တွေ့လိုက်သောအခါ ဖြစ်ပေါ်လာသော အပြည့်အဝ ထိတွေ့မှု။', descEka: '<b>ဖဿ (Vibhanga)</b> - ထိုအကုသိုလ်စိတ်နှင့် ယှဉ်သော ဖဿစေတသိက် (အာရုံနှင့် ထိတွေ့မှု)။', exampleEka: 'ဥပမာ - လောဘစိတ်ခဏတွင် အာရုံနှင့် ထိတွေ့နေသော သဘော။' },
-            { id: 7, key: 'vedana', pali: 'Vedanā (Vedanāpaccayā taṇhā)', name: 'ဝေဒနာ', kala: 'paccuppanna', icon: 'fa-heart-pulse', vatta: 'vipaka', paccaya: 'ဥပနိဿယ၊ အာရမ္မဏ', paccayaFull: 'အနန္တရူပနိဿယ / ဥပနိဿယ (ဝေဒနာ ခံစားမှုကို အခြေခံ၍ တဏှာ လိုချင်မှု ဖြစ်ခြင်း)၊ အာရမ္မဏ (ဝေဒနာ သုခကို အာရုံပြု၍ တပ်မက်ခြင်း)',
+            { id: 7, key: 'vedana', pali: 'Vedanā (Vedanāpaccayā taṇhā)', name: 'ဝေဒနာ', kala: 'paccuppanna', icon: 'fa-heart-pulse', vatta: 'vipaka', paccaya: 'ဥပနိဿယ၊ အာရမ္မဏ', paccayaFull: 'ပကတူပနိဿယ (ဝေဒနာ ခံစားမှုကို အခြေခံ၍ တဏှာ လိုချင်မှု ဖြစ်ခြင်း)၊ အာရမ္မဏ (ဝေဒနာ သုခကို အာရုံပြု၍ တပ်မက်ခြင်း)',
               desc: '<b>ဝေဒနာပစ္စယာ</b> - ဝေဒနာ ဟူသော အကြောင်းကြောင့်၊ <b>တဏှာ</b> - တဏှာ (တပ်မက်မှု) သည် (ဖြစ်ပေါ်လာ၏)။',
               hetuText: 'ဖဿ (ထိတွေ့မှု)',
               phalaText: 'တဏှာ (လောဘ - ကာမ၊ ဘဝ၊ ဝိဘဝ)',
@@ -709,7 +718,7 @@
               phalaText: 'ဘဝ (ကံပြုမူမှု နှင့် ဘဝသစ်)',
               nirodhaText: '<b>တဏှာနိရောဓာ ဥပါဒါနနိရောဓော</b> - တဏှာ ချုပ်ခြင်းကြောင့် ဥပါဒါန် ချုပ်၏။',
               example: '"ငါ့အရာဖြစ်ရမည်" ဟု ခိုင်မြဲစွာ ဆုပ်ကိုင် တွယ်တာနေခြင်း (ကာမုပါဒါန်)၊ သို့မဟုတ် အလွဲအမှား အယူအဆကို စွဲမြဲစွာ ကိုင်ထားခြင်း (ဒိဋ္ဌုပါဒါန်) — <a href="kilesa_sangaha.html?open=kamupadana" class="text-emerald-700 dark:text-emerald-300 underline decoration-dotted hover:text-emerald-700 dark:text-emerald-200">အကုသလသင်္ဂဟ</a> တွင် ဥပါဒါန် (၄) မျိုးလုံးကို အသေးစိတ် လေ့လာနိုင်သည်။', descMomentary: '<b>ဥပါဒါန် (Momentary)</b> - တပ်မက်မှုမှ တစ်ဆင့် "ငါ့ဟာ၊ ငါ့အတွက်" ဟူ၍ စွဲလမ်းမှု (Attachment/Clinging) အဖြစ် ခိုင်မာသွားခြင်း။', exampleMomentary: 'ဥပမာ - "ဒါ ငါ့ပစ္စည်းပဲ၊ ဘယ်သူမှ လုလို့မရဘူး" သို့မဟုတ် "ဒီဟာမရှိရင် ငါ မနေနိုင်ဘူး" ဟု စိတ်ထဲတွင် ခိုင်မြဲစွာ စွဲလမ်းသွားခြင်း။', descEka: '<b>ဥပါဒါန် (Vibhanga)</b> - ထိုစိတ်နှင့် ယှဉ်သော ဒိဋ္ဌိ (အယူမှားမှု) သို့မဟုတ် အားကြီးသော လောဘ (စွဲလမ်းမှု)။', exampleEka: 'ဥပမာ - ဒိဋ္ဌိဂတသမ္ပယုတ် လောဘစိတ်ဖြစ်လျှင် ထိုစိတ်ထဲရှိ ဒိဋ္ဌိသည် ဥပါဒါန် ဖြစ်သည်။' },
-            { id: 10, key: 'bhava', pali: 'Bhava (Bhavapaccayā jāti)', name: 'ဘဝ', kala: 'paccuppanna', icon: 'fa-seedling', vatta: 'kamma', paccaya: 'ကမ္မ၊ ဥပနိဿယ', paccayaFull: 'နိက္ခေပ ကမ္မပစ္စည်း (ကမ္မဘဝ ကံစေတနာသည် ဇာတိပဋိသန္ဓေအား)၊ ဥပနိဿယပစ္စည်း',
+            { id: 10, key: 'bhava', pali: 'Bhava (Bhavapaccayā jāti)', name: 'ဘဝ', kala: 'paccuppanna', icon: 'fa-seedling', vatta: 'kamma', paccaya: 'ကမ္မ၊ ဥပနိဿယ', paccayaFull: 'နာနာက္ခဏိက ကမ္မပစ္စည်း (ကမ္မဘဝ ကံစေတနာသည် ဇာတိပဋိသန္ဓေအား)၊ ဥပနိဿယပစ္စည်း',
               desc: '<b>ဘဝပစ္စယာ</b> - ဘဝ (ကမ္မဘဝ) ဟူသော အကြောင်းကြောင့်၊ <b>ဇာတိ</b> - ဇာတိ (ဘဝသစ်၌ ပဋိသန္ဓေနေရခြင်း) သည် (ဖြစ်ပေါ်လာ၏)။',
               hetuText: 'ဥပါဒါန် (စွဲလမ်းမှု)',
               phalaText: 'ဇာတိ (ဘဝသစ် မွေးဖွားခြင်း)',
@@ -726,7 +735,7 @@
               hetuText: 'ဇာတိ (မွေးဖွားခြင်း)',
               phalaText: 'သောက၊ ပရိဒေဝ၊ ဒုက္ခ၊ ဒေါမနဿ၊ ဥပါယာသ (ဆင်းရဲဒုက္ခ အစဉ်အဆက်)',
               nirodhaText: '<b>ဇာတိနိရောဓာ ဇရာမရဏံ သောကပရိဒေဝဒုက္ခဒေါမနဿုပါယာသာ နိရုဇ္ဈန္တိ။ ဧဝမေတဿ ကေဝလဿ ဒုက္ခက္ခန္ဓဿ နိရောဓော ဟောတိ။</b> - ဇာတိ ချုပ်ခြင်းကြောင့် ဇရာ, မရဏ, သောက, ပရိဒေဝ, ဒုက္ခ, ဒေါမနဿ, ဥပါယာသ တို့သည် ချုပ်ကုန်၏။ ဤသို့လျှင် ဤဆင်းရဲဒုက္ခအစု၏ ချုပ်ငြိမ်းခြင်းသည် ဖြစ်၏။',
-              example: 'အသက်ကြီးလာသည်နှင့်အမျှ ခန္ဓာကိုယ် ချည့်နဲ့ ဟောင်းနွမ်းလာခြင်း၊ နောက်ဆုံးတွင် စုတိစိတ်ဖြင့် ဘဝတစ်ခု အဆုံးသတ်ခြင်း — ထို့နောက် ချက်ချင်းဆက်တိုက် ပဋိသန္ဓေ (ဝိညာဉ်) ပြန်လည် ဖြစ်ပေါ်၍ စက်ဝန်း ဆက်လည်နေသည်။ သေခါနီး ကံ/ကမ္မနိမိတ်/ဂတိနိမိတ် ပေါ်ပေါက်ပုံကို <a href="vithimutta_sangaha.html" class="text-indigo-700 dark:text-indigo-300 underline decoration-dotted hover:text-indigo-700 dark:text-indigo-200">ဝီထိမုတ္တသင်္ဂဟ</a> တွင် အသေးစိတ် ဖော်ပြထားသည်။', descMomentary: '<b>ဇရာမရဏ (Momentary)</b> - ဖြစ်ပေါ်လာသော "ငါ" သည် မတည်မြဲသောကြောင့် အနှေးနှင့်အမြန် ပျက်စီးရမည်ဖြစ်ရာ၊ ထိုပျက်စီးမှုကြောင့် သောက၊ ပရိဒေဝ၊ ဒုက္ခ (ဆင်းရဲခြင်း) များ ขံစားရခြင်း။', exampleMomentary: 'ဥပမာ - လိုချင်သော ပစ္စည်းကို မရလိုက်သည့်အခါ၊ သို့မဟုတ် ရပြီးနောက် ပျက်စီးသွားသည့်အခါ "ငါ့ပစ္စည်းလေး ပျက်သွားပြီ" ဟု စိတ်ဆင်းရဲခြင်း၊ ဝမ်းနည်းခြင်း၊ ပူဆွေးခြင်းများ ဖြစ်ပေါ်လာခြင်း။', descEka: '<b>ဇရာမရဏ (Vibhanga)</b> - ထိုနာမ်ရုပ်တရားတို့၏ ရင့်ရော်မှု (ဌီခဏ) နှင့် ပျက်စီးမှု (ဘင်ခဏ)။', exampleEka: 'ဥပမာ - ထိုအကုသိုလ်စိတ် တစ်ခဏ ပြီးဆုံးကာ ပျက်စီးသွားခြင်း (ဘင်)။' }
+              example: 'အသက်ကြီးလာသည်နှင့်အမျှ ခန္ဓာကိုယ် ချည့်နဲ့ ဟောင်းနွမ်းလာခြင်း၊ နောက်ဆုံးတွင် စုတိစိတ်ဖြင့် ဘဝတစ်ခု အဆုံးသတ်ခြင်း — ထို့နောက် ချက်ချင်းဆက်တိုက် ပဋိသန္ဓေ (ဝိညာဉ်) ပြန်လည် ဖြစ်ပေါ်၍ စက်ဝန်း ဆက်လည်နေသည်။ သေခါနီး ကံ/ကမ္မနိမိတ်/ဂတိနိမိတ် ပေါ်ပေါက်ပုံကို <a href="vithimutta_sangaha.html" class="text-indigo-700 dark:text-indigo-300 underline decoration-dotted hover:text-indigo-700 dark:text-indigo-200">ဝီထိမုတ္တသင်္ဂဟ</a> တွင် အသေးစိတ် ဖော်ပြထားသည်။', descMomentary: '<b>ဇရာမရဏ (Momentary)</b> - ဖြစ်ပေါ်လာသော "ငါ" သည် မတည်မြဲသောကြောင့် အနှေးနှင့်အမြန် ပျက်စီးရမည်ဖြစ်ရာ၊ ထိုပျက်စီးမှုကြောင့် သောက၊ ပရိဒေဝ၊ ဒုက္ခ (ဆင်းရဲခြင်း) များ ခံစားရခြင်း။', exampleMomentary: 'ဥပမာ - လိုချင်သော ပစ္စည်းကို မရလိုက်သည့်အခါ၊ သို့မဟုတ် ရပြီးနောက် ပျက်စီးသွားသည့်အခါ "ငါ့ပစ္စည်းလေး ပျက်သွားပြီ" ဟု စိတ်ဆင်းရဲခြင်း၊ ဝမ်းနည်းခြင်း၊ ပူဆွေးခြင်းများ ဖြစ်ပေါ်လာခြင်း။', descEka: '<b>ဇရာမရဏ (Vibhanga)</b> - ထိုနာမ်ရုပ်တရားတို့၏ ရင့်ရော်မှု (ဌီခဏ) နှင့် ပျက်စီးမှု (ဘင်ခဏ)။', exampleEka: 'ဥပမာ - ထိုအကုသိုလ်စိတ် တစ်ခဏ ပြီးဆုံးကာ ပျက်စီးသွားခြင်း (ဘင်)။' }
         ];
 
         const kalaInfo = {
@@ -806,7 +815,7 @@
                 const htmlContent = `
                     <div id="kala-${kalaKey}" class="glass-card rounded-2xl p-5 max-w-4xl mx-auto border-t-4 ${info.border} space-y-4 scroll-mt-24">
                         <h3 class="font-bold ${info.color} text-lg text-center md:text-left">${displayLabel} ${currentInterpretation === 'traditional' ? `(${mm(items.length)})` : ''}</h3>
-                        <div class="nidana-grid grid pt-8 pb-10 w-fit mx-auto justify-items-center px-4 sm:px-8 md:px-12 lg:px-16" style="--cols: ${Math.min(items.length, 4)}; row-gap: 4.5rem; column-gap: 6.5rem;">
+                        <div class="nidana-grid grid pt-8 pb-10 w-fit mx-auto justify-items-center px-4 sm:px-8 md:px-12 lg:px-16" style="--cols: ${Math.min(items.length, 4)}; row-gap: 4.5rem; column-gap: var(--nidana-gap);">
                             ${items.map((n, i) => {
                                 const vInfo = vattaInfo[n.vatta];
                                 
@@ -816,7 +825,7 @@
                                     const prevN = items[i - 1];
                                     const formattedPaccaya = prevN.paccaya ? prevN.paccaya.replace(/၊ /g, '၊<br/>') : '';
                                     incomingArrowHtml = `
-                                    <div onclick="openPaccayaModal('${prevN.key}')" class="absolute top-1/2 z-20 flex flex-col items-center justify-center transition-all duration-500 hover:scale-110 cursor-pointer group" style="left: -3.25rem; transform: translate(-50%, -50%); transition-delay: ${(delayIndex * 0.4) - 0.2}s" title="${prevN.paccaya} (အသေးစိတ်ကြည့်ရန် နှိပ်ပါ)">
+                                    <div onclick="openPaccayaModal('${prevN.key}')" class="absolute top-1/2 z-20 flex flex-col items-center justify-center transition-all duration-500 hover:scale-110 cursor-pointer group" style="left: calc(var(--nidana-gap) / -2); transform: translate(-50%, -50%); transition-delay: ${(delayIndex * 0.4) - 0.2}s" title="${prevN.paccaya} (အသေးစိတ်ကြည့်ရန် နှိပ်ပါ)">
                                         <i class="fa-solid fa-arrow-right nidana-arrow-icon text-slate-400 dark:text-slate-500 text-base lg:text-lg drop-shadow-sm group-hover:text-sky-500"></i>
                                         <span class="text-[10px] lg:text-[11px] text-slate-700 dark:text-slate-200 font-bold font-mono mt-1 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 px-2 py-1 rounded-md shadow-sm text-center leading-[1.3] transition-all group-hover:bg-slate-100 dark:group-hover:bg-slate-700 w-max max-w-[110px]">${formattedPaccaya}</span>
                                     </div>`;
@@ -827,7 +836,7 @@
                                 if (isLast && n.key === 'jaramarana') {
                                     const formattedPaccaya = n.paccaya ? n.paccaya.replace(/၊ /g, '၊<br/>') : '';
                                     outgoingArrowHtml = `
-                                    <div onclick="openPaccayaModal('${n.key}')" class="absolute top-1/2 z-20 flex flex-col items-center justify-center transition-all duration-500 hover:scale-110 cursor-pointer group" style="right: -3.25rem; transform: translate(50%, -50%); transition-delay: ${(delayIndex * 0.4) + 0.2}s" title="${n.paccaya} (အသေးစိတ်ကြည့်ရန် နှိပ်ပါ)">
+                                    <div onclick="openPaccayaModal('${n.key}')" class="nidana-out-arrow absolute top-1/2 z-20 flex flex-col items-center justify-center transition-all duration-500 hover:scale-110 cursor-pointer group" style="right: calc(var(--nidana-gap) / -2); transform: translate(50%, -50%); transition-delay: ${(delayIndex * 0.4) + 0.2}s" title="${n.paccaya} (အသေးစိတ်ကြည့်ရန် နှိပ်ပါ)">
                                         <i class="fa-solid fa-arrow-rotate-right nidana-arrow-icon text-slate-400 dark:text-slate-500 text-base lg:text-lg drop-shadow-sm group-hover:text-sky-500"></i>
                                         <span class="text-[10px] lg:text-[11px] text-slate-700 dark:text-slate-200 font-bold font-mono mt-1 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 px-2 py-1 rounded-md shadow-sm text-center leading-[1.3] transition-all group-hover:bg-slate-100 dark:group-hover:bg-slate-700 w-max max-w-[110px]">${formattedPaccaya}</span>
                                     </div>`;
@@ -1225,17 +1234,6 @@
             }
         });
     </script>
-    <script>
-        // Offline/PWA support (sw.js) is temporarily disabled — unregister any
-        // previously installed service worker and clear its caches so this page
-        // always loads fresh from the network.
-        if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.getRegistrations().then(regs => regs.forEach(r => r.unregister()));
-        }
-        if (window.caches) {
-            caches.keys().then(keys => keys.forEach(k => caches.delete(k)));
-        }
-    </script>
 
     <script src="accessibility.js"></script>
 
@@ -1301,7 +1299,7 @@
 
 
     <!-- Master Summary Tables -->
-    <section id="sec-summary-tables" class="max-w-7xl mx-auto px-4 mb-16 relative z-10">
+    <section id="sec-summary-tables" class="max-w-7xl w-full mx-auto px-4 mb-16 relative z-10">
         <div class="glass-card rounded-2xl p-4 md:p-6 border border-indigo-500/30 relative overflow-hidden space-y-6">
             <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3 flex-wrap gap-2 relative z-10">
                 <div>
@@ -1397,8 +1395,8 @@
                         { name: '၁။ သဟဇာတ အုပ်စု', count: '၁၅ မျိုး', desc: 'သဟဇာတ၊ အညမည၊ နိဿယ၊ ဝိပါက၊ သမ္ပယုတ္တ စသော (အတူတကွ ဖြစ်၍ ကျေးဇူးပြုသော ပစ္စည်းများ)', color: 'emerald' },
                         { name: '၂။ အာရမ္မဏ အုပ်စု', count: '၈ မျိုး', desc: 'အာရမ္မဏ၊ အာရမ္မဏာဓိပတိ၊ အာရမ္မဏူပနိဿယ စသော (အာရုံပြု၍ ကျေးဇူးပြုသော ပစ္စည်းများ)', color: 'cyan' },
                         { name: '၃။ အနန္တရ အုပ်စု', count: '၇ မျိုး', desc: 'အနန္တရ၊ သမနန္တရ၊ အနန္တရူပနိဿယ၊ အာသေဝန၊ နတ္ထိ၊ ဝိဂတ စသော (အကြားမရှိ ဆက်တိုက်ဖြစ်၍ ကျေးဇူးပြုသော ပစ္စည်းများ)', color: 'amber' },
-                        { name: '၄။ ပကတူပနိဿယ အုပ်စု', count: '၁ မျိုး', desc: 'ပကတူပနိဿယ (အားကြီးသော အကြောင်းအဖြစ် ကျေးဇူးပြုသော ပစ္စည်း)', color: 'rose' },
-                        { name: '၅။ ရူပ အုပ်စု', count: '၆ မျိုး', desc: 'ပုရေဇာတ၊ ပစ္ဆာဇာတ၊ အာဟာရ၊ ဣန္ဒြိယ (ရုပ်တရားများနှင့် သက်ဆိုင်သော ပစ္စည်းများ)', color: 'sky' },
+                        { name: '၄။ ပကတူပနိဿယ အုပ်စု', count: '၂ မျိုး', desc: 'ဥပနိဿယ၊ ကမ္မ (အားကြီးသော အကြောင်းအဖြစ် ကျေးဇူးပြုသော ပစ္စည်း)', color: 'rose' },
+                        { name: '၅။ ရုပ်နှင့်ဆိုင်သော အုပ်စု (၄ ဇာတ်)', count: '၆၊ ၄၊ ၃၊ ၃', desc: 'ဝတ္ထုပုရေဇာတဇာတ် ၆၊ ပစ္ဆာဇာတဇာတ် ၄၊ အာဟာရဇာတ် ၃၊ ရူပဇီဝိတိန္ဒြိယဇာတ် ၃ (ရုပ်တရားများနှင့် သက်ဆိုင်သော ပစ္စည်းများ)', color: 'sky' },
                         { name: '၆။ နာနာက္ခဏိကကမ္မ အုပ်စု', count: '၁ မျိုး', desc: 'နာနာက္ခဏိကကမ္မ (အချိန်ကွာခြားပြီးမှ အကျိုးပေးသော ကံပစ္စည်း)', color: 'fuchsia' }
                     ];
                     let html2 = `<table class="w-full text-xs text-left border-collapse border border-slate-300 dark:border-slate-700">

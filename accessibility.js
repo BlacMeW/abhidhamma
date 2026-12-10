@@ -16,7 +16,7 @@
             <div id="a11y-panel" class="absolute bottom-16 right-0 mb-2 w-64 bg-white dark:bg-slate-800 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 p-4 transition-all duration-200 origin-bottom-right scale-0 opacity-0 pointer-events-none">
                 <h3 class="font-bold text-slate-800 dark:text-slate-200 text-sm mb-3 border-b border-slate-100 dark:border-slate-700 pb-2 flex items-center justify-between">
                     <span class="flex items-center gap-1.5"><i class="fa-solid fa-universal-access text-emerald-500"></i> ဖတ်ရှုမှု အထောက်အကူ</span>
-                    <button id="a11y-close" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"><i class="fa-solid fa-xmark"></i></button>
+                    <button id="a11y-close" aria-label="ပိတ်ရန်" title="ပိတ်ရန်" class="w-8 h-8 flex items-center justify-center rounded-full text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"><i class="fa-solid fa-xmark"></i></button>
                 </h3>
                 
                     <!-- Quick Global Search -->
@@ -350,6 +350,7 @@
         const marqueeContainer = document.getElementById('a11y-marquee-container');
         if (marqueeContainer) {
             marqueeContainer.classList.add('hidden');
+            document.body.classList.remove('a11y-marquee-on');
         }
     }
 
@@ -432,12 +433,17 @@
             padding-right: 50vw;
             will-change: transform;
         }
+        /* While the lyrics bar is showing, lift the other bottom-pinned UI above it
+           (the bar is 56px tall and sits on top of everything else). */
+        body.a11y-marquee-on #a11y-widget { margin-bottom: 56px; }
+        body.a11y-marquee-on #mobile-tab-bar,
+        body.a11y-marquee-on > footer.fixed.bottom-0 { bottom: 56px; }
     </style>
     <div id="a11y-marquee-container" class="fixed bottom-0 left-0 right-0 h-14 bg-slate-900/90 text-amber-400 text-lg sm:text-xl font-bold z-[60] hidden flex items-center overflow-hidden backdrop-blur-sm border-t border-amber-500/30 font-sans">
         <div class="a11y-marquee-text tracking-wider shadow-black drop-shadow-md">
             ${lyricsString}
         </div>
-        <button id="a11y-marquee-close" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center rounded-full bg-slate-800 text-slate-300 hover:bg-rose-500 hover:text-white transition shadow-md z-[61] focus:outline-none ring-2 ring-slate-700/50">
+        <button id="a11y-marquee-close" aria-label="ရွတ်စဉ်စာတန်း ပိတ်ရန်" title="ရွတ်စဉ်စာတန်း ပိတ်ရန်" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center rounded-full bg-slate-800 text-slate-300 hover:bg-rose-500 hover:text-white transition shadow-md z-[61] focus:outline-none ring-2 ring-slate-700/50">
             <i class="fa-solid fa-xmark"></i>
         </button>
     </div>
@@ -482,7 +488,7 @@
     if (bgAudioEl) {
         bgAudioEl.addEventListener('play', () => {
             if (lyricsVisible) {
-                a11yMarqueeContainer.classList.remove('hidden');
+                setMarqueeShown(true);
                 if (marqueeAnimationFrame) cancelAnimationFrame(marqueeAnimationFrame);
                 marqueeAnimationFrame = requestAnimationFrame(updateMarqueePosition);
             }
@@ -496,9 +502,21 @@
         bgAudioEl.addEventListener('loadedmetadata', updateMarqueePosition);
     }
 
+    // The lyrics bar only makes sense alongside the chant: show it while the audio
+    // is in use (playing, or paused part-way), or when the user asks for it directly.
+    let lyricsRequested = false;
+    function isChantActive() {
+        const audioEl = document.getElementById('a11y-metta-audio');
+        return !!audioEl && (!audioEl.paused || audioEl.currentTime > 0);
+    }
+    function setMarqueeShown(shown) {
+        a11yMarqueeContainer.classList.toggle('hidden', !shown);
+        document.body.classList.toggle('a11y-marquee-on', shown);
+    }
+
     function applyLyricsVisibility() {
-        if (lyricsVisible) {
-            a11yMarqueeContainer.classList.remove('hidden');
+        if (lyricsVisible && (lyricsRequested || isChantActive())) {
+            setMarqueeShown(true);
             updateMarqueePosition();
             
             const audioEl = document.getElementById('a11y-metta-audio');
@@ -507,13 +525,17 @@
                 marqueeAnimationFrame = requestAnimationFrame(updateMarqueePosition);
             }
         } else {
-            a11yMarqueeContainer.classList.add('hidden');
+            setMarqueeShown(false);
             if (marqueeAnimationFrame) cancelAnimationFrame(marqueeAnimationFrame);
         }
     }
 
     function toggleMarquee() {
-        lyricsVisible = !lyricsVisible;
+        // If the preference is on but the bar is hidden (chant not started yet),
+        // the button should reveal it rather than switch the preference off.
+        const shownNow = !a11yMarqueeContainer.classList.contains('hidden');
+        lyricsVisible = !shownNow;
+        lyricsRequested = lyricsVisible;
         localStorage.setItem('abhidhamma_a11y_lyrics', lyricsVisible);
         applyLyricsVisibility();
     }
@@ -521,6 +543,7 @@
     if (a11yLyricsBtn) a11yLyricsBtn.addEventListener('click', toggleMarquee);
     if (a11yMarqueeClose) a11yMarqueeClose.addEventListener('click', () => {
         lyricsVisible = false;
+        lyricsRequested = false;
         localStorage.setItem('abhidhamma_a11y_lyrics', 'false');
         applyLyricsVisibility();
     });

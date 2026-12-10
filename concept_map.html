@@ -175,6 +175,12 @@
             gap: 10px;
             z-index: 10;
         }
+        /* Phones: the toolbar is wider than the screen, so the last button
+           ("fit to screen") was cut off. Tighten it and let it wrap if needed. */
+        @media (max-width: 480px) {
+            .map-controls { top: 12px; left: 12px; right: 12px; gap: 6px; flex-wrap: wrap; }
+            .map-controls .map-btn { width: 40px; height: 40px; }
+        }
         .map-btn {
             width: 44px;
             height: 44px;
@@ -232,7 +238,7 @@
     </style>
 
     <!-- SEO & Open Graph Meta Tags -->
-    <meta name="keywords" content="Abhidhamma, Buddhism, Meditation, Citta, Cetasika, Rupa, Paticcasamuppada, Dhamma, Myanmar, Burmese, အဘិဓမ္မာ, ဗုဒ္ဓဘာသာ, တရားတော်, Abhidhammattha-sangaha, အဘိဓမ္မာသင်္ဂဟကျမ်း, wunna ko, mg wunna ko">
+    <meta name="keywords" content="Abhidhamma, Buddhism, Meditation, Citta, Cetasika, Rupa, Paticcasamuppada, Dhamma, Myanmar, Burmese, အဘိဓမ္မာ, ဗုဒ္ဓဘာသာ, တရားတော်, Abhidhammattha-sangaha, အဘိဓမ္မာသင်္ဂဟကျမ်း, wunna ko, mg wunna ko">
     <meta name="author" content="Maung Wunna Ko (မောင်ဝဏ္ဏကို)">
     <meta name="publisher" content="Maung Wunna Ko (မောင်ဝဏ္ဏကို)">
     <meta name="robots" content="index, follow">
@@ -932,11 +938,11 @@
       - အတပ္ပါ
         - ပူပန်ခြင်း ကင်းသော ဗြဟ္မာများ
       - သုဒဿာ
-        - ကြည်ညိုဖွယ် ကောင်းသော ဗြဟ္မာများ
+        - ရှုချင်ဖွယ် တင့်တယ်သော ဗြဟ္မာများ
       - သုဒဿီ
-        - အလွန် ကြည်ညိုဖွယ် ကောင်းသော ဗြဟ္မာများ
+        - ကောင်းစွာ ရှင်းလင်းမြင်နိုင်ကြသော ဗြဟ္မာများ
       - အကနိဋ္ဌ
-        - ဂုဏ်သိမ်အကြီးဆုံး ဗြဟ္မာများ
+        - ဂုဏ်အားဖြင့် ငယ်သူမရှိ အမြင့်မြတ်ဆုံး ဗြဟ္မာများ
 - အရူပ (၄) ဘုံ
   - အာကာသာနဉ္စာယတန
     - ကောင်းကင်ပညတ်ကို အာရုံပြုသောစိတ်
@@ -1488,13 +1494,13 @@
   - ရူပုပါဒါနက္ခန္ဓာ
     - စွဲလမ်းခြင်း၏ အာရုံဖြစ်သော ရုပ်အစု
   - ဝေဒနုပါဒါနက္ခန္ဓာ
-    - ခံစားမှုကို စွဲလမ်းခြင်း
+    - စွဲလမ်းခြင်း၏ အာရုံဖြစ်သော ခံစားမှုအစု
   - သညုပါဒါနက္ခန္ဓာ
-    - မှတ်သားမှုကို စွဲလမ်းခြင်း
+    - စွဲလမ်းခြင်း၏ အာရုံဖြစ်သော မှတ်သားမှုအစု
   - သင်္ခါရုပါဒါနက္ခန္ဓာ
-    - ပြုပြင်စီမံမှုကို စွဲလမ်းခြင်း
+    - စွဲလမ်းခြင်း၏ အာရုံဖြစ်သော ပြုပြင်စီမံမှုအစု
   - ဝိညာဏုပါဒါနက္ခန္ဓာ
-    - သိမှုကို စွဲလမ်းခြင်း
+    - စွဲလမ်းခြင်း၏ အာရုံဖြစ်သော သိမှုအစု
 - အာယတန (၁၂)
   - အတွင်း အာယတန (၆)
     - စက္ခာယတန
