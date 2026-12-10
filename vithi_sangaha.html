@@ -31,6 +31,19 @@
         html { scroll-behavior: smooth; }
         .vithi-node { transition: transform 0.2s, box-shadow 0.2s; }
         .vithi-node:hover { transform: translateY(-4px); }
+        /* Vīthi line: when it does not fit, it continues on the next row and the line is drawn through the turn, unbroken. */
+        .timeline-scroll { overflow: visible !important; cursor: default !important; }
+        .timeline-scroll > div { position: relative; flex-wrap: wrap; min-width: 0 !important; column-gap: 0 !important; row-gap: 2.5rem; padding: 1.5rem 16px 0.75rem !important; }
+        .vithi-link { width: 1.25rem; height: 2px; flex-shrink: 0; background: #cbd5e1; }
+        .dark .vithi-link { background: #475569; }
+        .vithi-wrap { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; color: #cbd5e1; }
+        .dark .vithi-wrap { color: #475569; }
+        @media (max-width: 767px) {
+            .timeline-scroll .vithi-node { width: 2.5rem; height: 2.5rem; }
+            .timeline-scroll .vithi-node > span { font-size: 0.8rem; }
+            .vithi-link { width: 0.75rem; }
+            .timeline-scroll > div { padding-left: 10px !important; padding-right: 10px !important; }
+        }
         .timeline-scroll {
             -ms-overflow-style: none;
             scrollbar-width: none;
@@ -241,7 +254,7 @@
                         <h4 class="font-bold text-sm text-cyan-800 dark:text-cyan-200">၄။ အတိပရိတ္တာရုံဝီထိ (အလွန်သေးငယ်သော အာရုံ)</h4>
                         <span class="text-xs px-2.5 py-0.5 rounded-full bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 font-semibold border border-cyan-500/20">ဘဝင် ၂ ကြိမ် လှုပ်ရုံ</span>
                     </div>
-                    <p class="text-[11px] text-slate-500 dark:text-slate-400">ဝီထိစိတ် လုံးဝမဖြစ်ပေါ်ဘဲ ဘဝင်သာ (၂) ကြိမ် လှုပ်သွားသည်။</p>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400">အတီတဘဝင် ၁၀ မှ ၁၅ ချက် လွန်ပြီးမှ ထင်သဖြင့် ဝီထိစိတ် လုံးဝမဖြစ်ပေါ်ဘဲ ဘဝင်သာ (၂) ကြိမ် လှုပ်သွားသည်။ (ပုံ၌ အတီတဘဝင်များကို … ဖြင့် အကျဉ်းချုံးပြထားသည်)</p>
                     <div class="w-full overflow-x-auto pb-2 timeline-scroll cursor-grab active:cursor-grabbing">
                         <div id="panca-atipari-timeline" class="flex items-center gap-2 min-w-max px-2 py-4"></div>
                     </div>
@@ -333,7 +346,7 @@
                     <h3 class="font-bold text-emerald-700 dark:text-emerald-300 text-lg flex items-center gap-2">
                         <i class="fa-solid fa-users"></i> ၄။ ပုဂ္ဂိုလ် နှင့် ဘုံအလိုက် ရနိုင်သော ဝီထိစိတ်များ (Puggala & Bhūmi)
                     </h3>
-                    <p class="text-xs text-slate-500 dark:text-slate-400">ပုထုဇဉ်/အရိယာ ပုဂ္ဂိုလ် (၈) ယောက် နှင့် ဘုံအလိုက် ဝီထိစိတ် ရရှိပုံ</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">ပုထုဇဉ် ၄ + အရိယာ ၈ = ပုဂ္ဂိုလ် (၁၂) ယောက် နှင့် ဘုံအလိုက် ဝီထိစိတ် ရရှိပုံ</p>
                 </div>
                 <span class="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">ပုဂ္ဂိုလ်/ဘုံ</span>
             </div>
@@ -398,7 +411,7 @@
             <!-- Table 2: Puggala, Bhumi, Javana -->
             <details class="glass-card rounded-xl p-4 md:p-5 border border-emerald-500/30" open>
                 <summary class="flex items-center justify-between font-bold text-emerald-700 dark:text-emerald-300 text-sm md:text-base cursor-pointer outline-none">
-                    <span><i class="fa-solid fa-users-viewfinder mr-2"></i>ပုဂ္ဂိုလ် (၈) ယောက် နှင့် ရရှိနိုင်သော ဇောစိတ်များ</span>
+                    <span><i class="fa-solid fa-users-viewfinder mr-2"></i>ပုဂ္ဂိုလ် (၁၂) ယောက်အနက် မဂ္ဂဋ္ဌာန် ၄ ယောက်မှတစ်ပါး (၈) ယောက် ရရှိနိုင်သော ဇောစိတ်များ</span>
                 </summary>
                 <div id="vithi-puggala-matrix" class="mt-4 w-full overflow-x-auto pb-2"></div>
             </details>
@@ -500,7 +513,7 @@
         const pancaAtiSeq = ['b', 'b', 'atita', 'calana', 'upaccheda', 'avajjana', 'vinnana', 'sampa', 'santi', 'vuttho', 'javana', 'javana', 'javana', 'javana', 'javana', 'javana', 'javana', 'tada', 'tada', 'b', 'b'];
         const pancaMahaSeq = ['b', 'atita', 'atita', 'calana', 'upaccheda', 'avajjana', 'vinnana', 'sampa', 'santi', 'vuttho', 'javana', 'javana', 'javana', 'javana', 'javana', 'javana', 'javana', 'b', 'b'];
         const pancaPariSeq = ['b', 'atita', 'atita', 'atita', 'atita', 'calana', 'upaccheda', 'avajjana', 'vinnana', 'sampa', 'santi', 'vuttho', 'vuttho', 'vuttho', 'b', 'b'];
-        const pancaAtipariSeq = ['b', 'atita', 'atita', 'atita', 'atita', 'atita', 'atita', 'calana', 'calana', 'b', 'b'];
+        const pancaAtipariSeq = ['b', 'atita', 'atita', 'dots', 'atita', 'calana', 'calana', 'b', 'b'];
 
         const manoVibhuSeq = ['b', 'b', 'calana', 'upaccheda', 'mano', 'javana', 'javana', 'javana', 'javana', 'javana', 'javana', 'javana', 'tada', 'tada', 'b', 'b'];
         const manoAvibhuSeq = ['b', 'calana', 'upaccheda', 'mano', 'javana', 'javana', 'javana', 'javana', 'javana', 'javana', 'javana', 'b', 'b'];
@@ -559,14 +572,20 @@
             }
             
             seqToRender.forEach((nodeId, index) => {
+                if (nodeId === 'dots') {
+                    container.innerHTML += `<div class="flex items-center"><span class="px-1 text-[11px] font-bold text-slate-500 dark:text-slate-400 whitespace-nowrap" title="အတီတဘဝင် ၁၀ မှ ၁၅ ချက်">… (၁၀–၁၅ ချက်) …</span><div class="vithi-link"></div></div>`;
+                    return;
+                }
                 const node = vithiNodes.find(n => n.id === nodeId);
                 if (!node) return;
 
                 const isVithi = (nodeId !== 'b');
                 let numberLabel = '';
                 
-                if((elementId === 'panca-ati-timeline' || isAti) && isVithi) {
-                    const vithiCount = index - 1;
+                // Number the mind-moments of the object's 17-moment lifespan, counted from the first past-bhavaṅga.
+                const numbered = (elementId.startsWith('panca-') && elementId !== 'panca-atipari-timeline') || isAti;
+                if(numbered && isVithi) {
+                    const vithiCount = index - sequence.findIndex(x => x !== 'b') + 1;
                     if(vithiCount >= 1 && vithiCount <= 17) numberLabel = `<div class="absolute -top-5 left-1/2 -translate-x-1/2 text-[10px] text-slate-400 font-bold">${vithiCount}</div>`;
                 }
 
@@ -574,20 +593,48 @@
 
                 container.innerHTML += `
                     <div class="flex items-center ${animateClass}">
-                        <button onclick="openModal('${node.id}')" 
+                        <button onclick="openModal('${node.id}')" title="${node.name}" aria-label="${node.name}"
                             class="vithi-node relative w-12 h-12 md:w-14 md:h-14 rounded-full flex flex-col items-center justify-center border-2 ${node.color} shadow-sm shrink-0">
                             ${numberLabel}
                             <span class="font-bold text-sm md:text-base">${node.code}</span>
                         </button>
-                        ${index < seqToRender.length - 1 ? '<div class="w-3 h-0.5 bg-slate-300 dark:bg-slate-700 shrink-0"></div>' : ''}
+                        ${index < seqToRender.length - 1 ? '<div class="vithi-link"></div>' : ''}
                     </div>
                 `;
             });
 
-            if (stepIndex !== -1) {
-                container.parentElement.scrollLeft = container.scrollWidth;
+            drawVithiWraps(container);
+            if (window.ResizeObserver && !container._vithiRO) {
+                container._vithiRO = new ResizeObserver(() => drawVithiWraps(container));
+                container._vithiRO.observe(container);
             }
         }
+
+        // Where the line breaks onto a new row, draw it on through the turn: out to the right edge,
+        // down between the rows, back along to the left edge, and into the first moment of the next row.
+        function drawVithiWraps(container) {
+            const old = container.querySelector('svg.vithi-wrap');
+            if (old) old.remove();
+            const items = Array.from(container.children);
+            if (items.length < 2) return;
+            const W = container.clientWidth, H = container.clientHeight;
+            let d = '';
+            for (let i = 0; i < items.length - 1; i++) {
+                const a = items[i], b = items[i + 1];
+                if (b.offsetTop < a.offsetTop + a.offsetHeight) continue;
+                const y1 = a.offsetTop + a.offsetHeight / 2, y2 = b.offsetTop + b.offsetHeight / 2;
+                const ym = a.offsetTop + a.offsetHeight + 9;
+                d += `M${a.offsetLeft + a.offsetWidth - 1} ${y1}H${W - 4}V${ym}H4V${y2}H${b.offsetLeft}`;
+            }
+            if (!d) return;
+            container.insertAdjacentHTML('beforeend', `<svg class="vithi-wrap" width="${W}" height="${H}" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`);
+        }
+        function redrawAllVithiWraps() {
+            document.querySelectorAll('.timeline-scroll > div').forEach(drawVithiWraps);
+        }
+        window.addEventListener('resize', redrawAllVithiWraps);
+        window.addEventListener('load', redrawAllVithiWraps);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(redrawAllVithiWraps);
 
 
         function renderVithiMasterTables() {

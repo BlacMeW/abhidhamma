@@ -213,15 +213,23 @@
         #live-vithi-track.is-playing .live-vithi-node.current {
             animation: live-pulse 1.2s infinite ease-in-out;
         }
+        /* The vīthi track wraps onto the next row when it does not fit; the line between moments is
+           drawn through each turn (see drawLiveVithiWraps) so the process never looks broken. */
         .single-line-track {
             display: flex !important;
-            flex-wrap: nowrap !important;
-            overflow-x: auto !important;
-            scrollbar-width: thin;
-            -webkit-overflow-scrolling: touch;
-            padding-top: 0.75rem;
-            padding-bottom: 0.75rem;
+            flex-wrap: wrap !important;
+            position: relative;
+            min-width: 0 !important;
+            column-gap: 0.75rem !important;
+            row-gap: 1.5rem !important;
+            padding: 0.75rem 14px;
         }
+        /* Step-card vīthi chains wrap the same way instead of scrolling sideways. */
+        #panca-vithi-track, #mano-vithi-track { flex-wrap: wrap; overflow: visible !important; position: relative; column-gap: 14px !important; row-gap: 24px !important; padding: 4px 12px 14px; }
+        #panca-vithi-track .vithi-arrow, #mano-vithi-track .vithi-arrow { display: none; }
+        #panca-vithi-track > button, #mano-vithi-track > button { position: relative; z-index: 1; }
+        .live-vithi-wrap { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; color: #94a3b8; }
+        .dark .live-vithi-wrap { color: #475569; }
         .single-line-track::-webkit-scrollbar { height: 4px; }
         .single-line-track::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
 
@@ -886,16 +894,22 @@
                         <span><i class="fa-solid fa-chevron-right tree-chevron mr-2 text-xs"></i>ဒွါရသင်္ဂဟ — ဒွါရ (၆) ပါးအလိုက် ခွဲခြားမှု</span>
                     </summary>
                     <div class="mt-3 pl-5 space-y-2 text-xs text-slate-700 dark:text-slate-300 border-l border-slate-200 dark:border-slate-800">
-                        <p>မျက်စိ၊ နား၊ နှာခေါင်း၊ လျှာ၊ ကိုယ် (ခန္ဓာဒွါရ ၅) + စိတ်တံခါး (မနောဒွါရ) = ဒွါရ (၆) ပါး —</p>
+                        <p>မျက်စိ၊ နား၊ နှာခေါင်း၊ လျှာ၊ ကိုယ် (ပဉ္စဒွါရ) + စိတ်တံခါး (မနောဒွါရ) = ဒွါရ (၆) ပါး —</p>
                         <div class="grid sm:grid-cols-3 gap-2">
-                            <button onclick="openCittaFieldGroupModal('dvaraType', 'eka', 'ဧကဒွါရိက (Ekadvārika)', 'ဒွါရ တစ်ခုတည်းကိုသာ မှီ၍ ဖြစ်ပေါ်သော ဒွိပဉ္စဝိညာဉ် (၁၀) ပါး')" class="bg-slate-100/80 dark:bg-slate-800/80 hover:bg-slate-50 dark:bg-slate-800 rounded-lg p-3 text-center border border-sky-400 dark:border-sky-500/30 transition">
-                                <span class="block font-bold text-sky-700 dark:text-sky-300">၁၀ ပါး</span><span class="text-[10px] text-slate-600 dark:text-slate-400">ဧကဒွါရိက (ဒွါရတစ်ခုတည်း)</span>
+                            <button onclick="openCittaFieldGroupModal('dvaraClass', 'eka', 'ဧကဒွါရိက (Ekadvārika)', 'ဒွါရတစ်ခုတည်း၌သာ ဖြစ်သောစိတ် — ဒွိပဉ္စဝိညာဉ် (၁၀) + မဟဂ္ဂုတ်/လောကုတ္တရာ ဇော (၂၆) (မနောဒွါရ၌သာ)')" class="bg-slate-100/80 dark:bg-slate-800/80 hover:bg-slate-50 dark:bg-slate-800 rounded-lg p-3 text-center border border-sky-400 dark:border-sky-500/30 transition">
+                                <span class="block font-bold text-sky-700 dark:text-sky-300">၃၆ ပါး</span><span class="text-[11px] text-slate-600 dark:text-slate-400">ဧကဒွါရိက (ဒွါရတစ်ခုတည်း)</span>
                             </button>
-                            <button onclick="openCittaFieldGroupModal('dvaraType', 'vimutta', 'ဒွါရဝိမုတ် (Dvāravimutta)', 'ဒွါရ မည်သည်ကိုမျှ မမှီဘဲ ပဋိသန္ဓေ/ဘဝင်/စုတိ အဖြစ်သာ ဆောင်ရွက်သော ဝိပါက်စိတ်')" class="bg-slate-100/80 dark:bg-slate-800/80 hover:bg-slate-50 dark:bg-slate-800 rounded-lg p-3 text-center border border-slate-300 dark:border-slate-600 transition">
-                                <span class="block font-bold text-slate-700 dark:text-slate-300">၁၉ ပါး</span><span class="text-[10px] text-slate-600 dark:text-slate-400">ဒွါရဝိမုတ် (ဒွါရမမှီ)</span>
+                            <button onclick="openCittaFieldGroupModal('dvaraClass', 'panca', 'ပဉ္စဒွါရိက (Pañcadvārika)', 'ပဉ္စဒွါရ ၅ ပါး၌ ဖြစ်သော မနောဓာတ် (၃) ပါး — ပဉ္စဒွါရာဝဇ္ဇန်း၊ သမ္ပဋိစ္ဆန ၂')" class="bg-slate-100/80 dark:bg-slate-800/80 hover:bg-slate-50 dark:bg-slate-800 rounded-lg p-3 text-center border border-emerald-400 dark:border-emerald-500/30 transition">
+                                <span class="block font-bold text-emerald-700 dark:text-emerald-300">၃ ပါး</span><span class="text-[11px] text-slate-600 dark:text-slate-400">ပဉ္စဒွါရိက (ဒွါရ ၅ ပါး)</span>
                             </button>
-                            <button onclick="openCittaFieldGroupModal('dvaraType', 'other', 'ဒွါရနှင့် ဆက်စပ်သော ဝီထိစိတ်', 'ဝီထိတစ်ခုအတွင်း ဒွါရ (၆) ပါးအနက် တစ်ပါးပါးမှ တစ်ဆင့် ဖြစ်ပေါ်နိုင်သော ကျန်စိတ်များ (ဇောအပါအဝင်)')" class="bg-slate-100/80 dark:bg-slate-800/80 hover:bg-slate-50 dark:bg-slate-800 rounded-lg p-3 text-center border border-violet-400 dark:border-violet-500/30 transition">
-                                <span class="block font-bold text-violet-700 dark:text-violet-300">၆၀ ပါး</span><span class="text-[10px] text-slate-600 dark:text-slate-400">ဝီထိစိတ် (ဒွါရမှတစ်ဆင့်)</span>
+                            <button onclick="openCittaFieldGroupModal('dvaraClass', 'cha', 'ဆဒွါရိက (Chadvārika)', 'ဒွါရ ၆ ပါးလုံး၌ ဖြစ်နိုင်သောစိတ် — သောမနဿသန္တီရဏ၊ မနောဒွါရာဝဇ္ဇန်း၊ ကာမဇော (၂၉)')" class="bg-slate-100/80 dark:bg-slate-800/80 hover:bg-slate-50 dark:bg-slate-800 rounded-lg p-3 text-center border border-violet-400 dark:border-violet-500/30 transition">
+                                <span class="block font-bold text-violet-700 dark:text-violet-300">၃၁ ပါး</span><span class="text-[11px] text-slate-600 dark:text-slate-400">ဆဒွါရိက (ဒွါရ ၆ ပါး)</span>
+                            </button>
+                            <button onclick="openCittaFieldGroupModal('dvaraClass', 'chavimutta', 'ဆဒွါရိက သို့မဟုတ် ဒွါရဝိမုတ်', 'ရံခါ ဒွါရ ၆ ပါး၌ (သန္တီရဏ/တဒါရုံ)၊ ရံခါ ဒွါရမမှီဘဲ (ပဋိသန္ဓေ/ဘဝင်/စုတိ) ဖြစ်သောစိတ် — ဥပေက္ခာသန္တီရဏ ၂ + မဟာဝိပါက် ၈')" class="bg-slate-100/80 dark:bg-slate-800/80 hover:bg-slate-50 dark:bg-slate-800 rounded-lg p-3 text-center border border-amber-400 dark:border-amber-500/30 transition">
+                                <span class="block font-bold text-amber-700 dark:text-amber-300">၁၀ ပါး</span><span class="text-[11px] text-slate-600 dark:text-slate-400">ဆဒွါရိက (သို့) ဒွါရဝိမုတ်</span>
+                            </button>
+                            <button onclick="openCittaFieldGroupModal('dvaraClass', 'vimutta', 'ဒွါရဝိမုတ် (Dvāravimutta)', 'အမြဲ ဒွါရမမှီဘဲ ပဋိသန္ဓေ/ဘဝင်/စုတိ အဖြစ်သာ ဖြစ်သော မဟဂ္ဂုတ်ဝိပါက် (၉) ပါး')" class="bg-slate-100/80 dark:bg-slate-800/80 hover:bg-slate-50 dark:bg-slate-800 rounded-lg p-3 text-center border border-slate-300 dark:border-slate-600 transition">
+                                <span class="block font-bold text-slate-700 dark:text-slate-300">၉ ပါး</span><span class="text-[11px] text-slate-600 dark:text-slate-400">ဒွါရဝိမုတ် (အမြဲ ဒွါရမမှီ)</span>
                             </button>
                         </div>
                     </div>
@@ -1287,8 +1301,8 @@
                 </div>
                 <div id="panca-vithi-track" class="scroll-x-touch flex items-stretch gap-1 overflow-x-auto pb-3"></div>
                 <div class="flex items-center justify-between lg:hidden">
-                    <span id="panca-vithi-position" class="text-[11px] font-mono text-slate-500"></span>
-                    <span class="text-[11px] text-slate-600"><i class="fa-solid fa-arrows-left-right mr-1"></i>ဘေးသို့ ပွတ်ဆွဲကြည့်ပါ</span>
+                    <span id="panca-vithi-position" class="hidden"></span>
+                    
                 </div>
                 <p class="text-[11px] text-slate-500">နှိပ်ကြည့်နိုင်သော အဆင့်တစ်ခုချင်းစီကို "ရှင်းလင်းစွာ ထင်ရှားနေသော" အဆင့်များထဲမှ ရွေးနှိပ်ပါ (မှိန်နေသော အဆင့်များသည် ရွေးထားသော အာရုံအားနည်းအဆင့်တွင် မရောက်တော့သော အဆင့်များ ဖြစ်သည်)။</p>
             </div>
@@ -3159,6 +3173,16 @@ function mm(num) {
             }, 80);
         }
 
+        // Dvāra-saṅgaha classes per the Saṅgaha: 36 / 3 / 31 / 10 / 9.
+        cittaData.forEach(c => {
+            const mahaggata = c.group === 'rupa' || c.group === 'arupa';
+            if (c.dvaraType === 'eka' || ((mahaggata || c.group === 'lokuttara') && c.dvaraType !== 'vimutta')) c.dvaraClass = 'eka';
+            else if (mahaggata) c.dvaraClass = 'vimutta';
+            else if (c.dvaraType === 'vimutta') c.dvaraClass = 'chavimutta';
+            else if (/သမ္ပဋိစ္ဆန|ပဉ္စဒွါရာဝဇ္ဇန်း/.test(c.name)) c.dvaraClass = 'panca';
+            else c.dvaraClass = 'cha';
+        });
+
         // Generic "which of the 89 citta match this field value" modal — powers Hetu/Vedanā/Vatthu/Dvāra sangaha.
         function openCittaFieldGroupModal(field, value, label, desc) {
             const members = cittaData.filter(c => c[field] === value);
@@ -3413,6 +3437,11 @@ function mm(num) {
                 `;
             }).join('');
             el._steps = steps;
+            drawChainLinks(el, ':scope > button');
+            if (window.ResizeObserver && !el._wrapRO) {
+                el._wrapRO = new ResizeObserver(() => drawChainLinks(el, ':scope > button'));
+                el._wrapRO.observe(el);
+            }
             if (containerId === 'panca-vithi-track') {
                 updateVithiPosition();
                 if (!el._scrollBound) {
@@ -3635,6 +3664,35 @@ function mm(num) {
             `).join('');
             syncLiveVithiInteractivity();
             stepLiveVithiUI();
+            drawLiveVithiWraps();
+            if (window.ResizeObserver && !el._wrapRO) {
+                el._wrapRO = new ResizeObserver(drawLiveVithiWraps);
+                el._wrapRO.observe(el);
+            }
+        }
+
+        // Join consecutive moments with a line; where the track turns onto a new row, carry the line
+        // out to the right edge, down between the rows, back to the left edge and into the next moment.
+        function drawLiveVithiWraps() {
+            drawChainLinks(document.getElementById('live-vithi-track'), '.live-vithi-node');
+        }
+        function drawChainLinks(el, selector) {
+            if (!el) return;
+            const old = el.querySelector('svg.live-vithi-wrap');
+            if (old) old.remove();
+            const nodes = Array.from(el.querySelectorAll(selector));
+            const W = el.clientWidth;
+            if (!W) return;
+            let d = '';
+            for (let i = 0; i < nodes.length - 1; i++) {
+                const a = nodes[i], b = nodes[i + 1];
+                const x1 = a.offsetLeft + a.offsetWidth, y1 = a.offsetTop + a.offsetHeight / 2;
+                const x2 = b.offsetLeft, y2 = b.offsetTop + b.offsetHeight / 2;
+                if (b.offsetTop < a.offsetTop + a.offsetHeight) d += `M${x1} ${y1}H${x2}`;
+                else d += `M${x1} ${y1}H${W - 5}V${a.offsetTop + a.offsetHeight + 12}H5V${y2}H${x2}`;
+            }
+            if (!d) return;
+            el.insertAdjacentHTML('afterbegin', `<svg class="live-vithi-wrap" width="${W}" height="${el.clientHeight}" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`);
         }
 
         // Node clicks only select a step once the animation is paused — while it's auto-playing,

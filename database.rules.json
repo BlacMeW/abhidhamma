@@ -1,1 +1,20 @@
-{"rules": {".read": true, ".write": true}}
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "presence": {
+      ".read": true,
+      "$connection": {
+        ".write": true,
+        ".validate": "newData.val() === true"
+      }
+    },
+    "stats": {
+      "total_visitors": {
+        ".read": true,
+        ".write": true,
+        ".validate": "newData.isNumber() && ((!data.exists() && newData.val() === 1) || newData.val() === data.val() + 1)"
+      }
+    }
+  }
+}
