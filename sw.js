@@ -1,4 +1,4 @@
-const CACHE_NAME = 'abhidhamma-guide-v6';
+const CACHE_NAME = 'abhidhamma-guide-v7';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

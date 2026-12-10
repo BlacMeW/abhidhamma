@@ -40,11 +40,15 @@
             to { opacity: 1; transform: translateY(0) scale(1); }
         }
         .animate-fade-in { animation: fade-in 0.2s ease-out; }
+        @media (max-width: 767px) { .overflow-x-auto > table td:first-child, .overflow-x-auto > table th:first-child { white-space: nowrap; } }
         .nidana-card { transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease; }
         .nidana-card:hover { transform: translateY(-2px); }
         /* Column count adapts to the number of nidana in a kala group so 2-item
            groups stay centered instead of hugging the left edge. */
-        .nidana-grid { grid-template-columns: repeat(2, max-content); --nidana-gap: 6.5rem; }
+        .nidana-grid { grid-template-columns: repeat(2, max-content); --nidana-gap: 6.5rem; position: relative; }
+        /* Where the chain continues on the next row, the link is drawn through the turn so it never breaks. */
+        .nidana-wrap-svg { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; color: #94a3b8; }
+        .dark .nidana-wrap-svg { color: #64748b; }
         /* On phones two cards plus the full gap are wider than the screen and
            make the whole page scroll sideways, so tighten the gap and padding. */
         @media (max-width: 639px) {
@@ -523,7 +527,7 @@
                                 <span class="text-slate-600 dark:text-slate-400 text-[11px]">သင်္ခါရ၊ ကမ္မဘဝ</span>
                             </div>
                             <div class="bg-slate-100 dark:bg-slate-800 rounded-lg p-3 border border-sky-400 dark:border-slate-700 text-center flex flex-col justify-center">
-                                <span class="text-sky-700 dark:text-sky-300 font-bold block mb-1 text-[12px]">ဝိပါကဝဋ္ဋ (၇)</span>
+                                <span class="text-sky-700 dark:text-sky-300 font-bold block mb-1 text-[12px]">ဝိပါကဝဋ္ဋ (၈)</span>
                                 <span class="text-slate-600 dark:text-slate-400 text-[11px]">ဝိညာဉ်, နာမ်ရုပ်, သဠာယတန, ဖဿ, ဝေဒနာ, ဥပပတ္တိဘဝ, ဇာတိ, ဇရာမရဏ</span>
                             </div>
                         </div>
@@ -786,6 +790,45 @@
             'jaramarana': 'ဌီ, ဘင်'
         };
 
+        // A card that starts a new row gets its incoming link drawn as one unbroken line: out of the previous
+        // card, down between the rows and into the top of the next card, with the condition label on the line.
+        function layoutNidanaWraps() {
+            document.querySelectorAll('.nidana-grid').forEach((grid, gi) => {
+                const old = grid.querySelector('svg.nidana-wrap-svg');
+                if (old) old.remove();
+                const cells = Array.from(grid.children).filter(el => el.tagName !== 'svg');
+                const d = [];
+                cells.forEach((cell, i) => {
+                    const arrow = cell.querySelector(':scope > div[onclick^="openPaccayaModal"]:not(.nidana-out-arrow)');
+                    if (!arrow) return;
+                    const icon = arrow.querySelector('i');
+                    arrow.style.transitionProperty = 'opacity, transform'; // never animate the reposition
+                    const prev = cells[i - 1];
+                    if (!prev || cell.offsetTop < prev.offsetTop + prev.offsetHeight) {
+                        arrow.style.left = ''; arrow.style.top = ''; if (icon) icon.style.display = '';
+                        if (!arrow.style.left) arrow.style.left = 'calc(var(--nidana-gap) / -2)';
+                        return;
+                    }
+                    const pb = prev.querySelector('.nidana-card'), cb = cell.querySelector('.nidana-card');
+                    const px = prev.offsetLeft + pb.offsetLeft + pb.offsetWidth, py = prev.offsetTop + pb.offsetTop + pb.offsetHeight / 2;
+                    const cx = cell.offsetLeft + cb.offsetLeft + 18, cy = cell.offsetTop + cb.offsetTop;
+                    const ym = (prev.offsetTop + prev.offsetHeight + cell.offsetTop) / 2;
+                    const xr = Math.max(px, grid.clientWidth) + 12;
+                    d.push(`M${px} ${py}H${xr}V${ym}H${cx}V${cy - 3}`);
+                    // Put the condition label on the middle of the horizontal run.
+                    arrow.style.left = ((xr + cx) / 2 - cell.offsetLeft) + 'px';
+                    arrow.style.top = (ym - cell.offsetTop) + 'px';
+                    if (icon) icon.style.display = 'none';
+                });
+                if (!d.length) return;
+                const id = 'nidana-head-' + gi;
+                grid.insertAdjacentHTML('beforeend', `<svg class="nidana-wrap-svg" width="${grid.clientWidth}" height="${grid.clientHeight}" aria-hidden="true"><defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>${d.map(x => `<path d="${x}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" marker-end="url(#${id})"/>`).join('')}</svg>`);
+            });
+        }
+        window.addEventListener('resize', layoutNidanaWraps);
+        window.addEventListener('load', layoutNidanaWraps);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutNidanaWraps);
+
         function renderChain() {
             const container = document.getElementById('nidana-chain');
             const circleContainer = document.getElementById('circle-container-inner');
@@ -850,7 +893,7 @@
                                         <span class="absolute -top-2.5 bg-white dark:bg-slate-800 text-[10px] px-2 py-0.5 rounded-full border ${vInfo.border} ${vInfo.color} font-bold shadow-sm whitespace-nowrap">${vInfo.name}</span>
                                         <i class="fa-solid ${n.icon} text-2xl mt-1"></i>
                                         <span class="text-[13.5px] font-bold mt-0.5 whitespace-nowrap text-center">${mm(n.id)}. ${n.name}</span>
-                                        ${currentInterpretation === 'momentary' ? `<span class="text-[9.5px] text-amber-600 dark:text-amber-400 font-bold bg-amber-50 dark:bg-amber-950 border border-amber-200 dark:border-amber-800 px-1.5 py-0.5 rounded-md mt-0.5 whitespace-nowrap shadow-sm"><i class="fa-solid fa-bolt mr-0.5"></i> ${shortMomMap[n.key]}</span>` : (currentInterpretation === 'ekacittakkhanika' ? `<span class="text-[9.5px] text-indigo-600 dark:text-indigo-400 font-bold bg-indigo-50 dark:bg-indigo-950 border border-indigo-200 dark:border-indigo-800 px-1.5 py-0.5 rounded-md mt-0.5 whitespace-nowrap shadow-sm"><i class="fa-solid fa-microscope mr-0.5"></i> ${shortEkaMap[n.key]}</span>` : '')}
+                                        ${currentInterpretation === 'momentary' ? `<span class="text-[10px] text-amber-600 dark:text-amber-400 font-bold bg-amber-50 dark:bg-amber-950 border border-amber-200 dark:border-amber-800 px-1.5 py-0.5 rounded-md mt-0.5 whitespace-nowrap shadow-sm"><i class="fa-solid fa-bolt mr-0.5"></i> ${shortMomMap[n.key]}</span>` : (currentInterpretation === 'ekacittakkhanika' ? `<span class="text-[10px] text-indigo-600 dark:text-indigo-400 font-bold bg-indigo-50 dark:bg-indigo-950 border border-indigo-200 dark:border-indigo-800 px-1.5 py-0.5 rounded-md mt-0.5 whitespace-nowrap shadow-sm"><i class="fa-solid fa-microscope mr-0.5"></i> ${shortEkaMap[n.key]}</span>` : '')}
                                     </button>
                                 </div>
                                 `;
@@ -874,6 +917,8 @@
                 </div>
             `;
             
+            layoutNidanaWraps();
+
             // Render Circular View
             const totalNodes = 12;
             const radius = 43; // Percentage of container width
@@ -900,17 +945,17 @@
                 circleHtml += `
                     <div class="circle-item" role="button" tabindex="0" aria-label="${n.name} (${mm(n.id)}) — အသေးစိတ် ကြည့်ရန်" style="top: ${top}%; left: ${left}%; transition-delay: ${circleDelayIndex * 0.4}s" onclick="openNidanaModal('${n.key}')">
                         <div class="circle-item-inner border-2 ${kInfo.bg} ${kInfo.border} ${vInfo.color} shadow-lg hover:scale-110 transition cursor-pointer bg-white dark:bg-slate-800" style="--idx: ${i}">
-                            <span class="text-[9px] font-bold opacity-75">${mm(n.id)}</span>
+                            <span class="text-[10px] font-bold opacity-75">${mm(n.id)}</span>
                             <i class="fa-solid ${n.icon} text-2xl"></i>
                             <span class="text-[12px] font-bold mt-1">${n.name}</span>
-                            ${currentInterpretation === 'momentary' ? `<span class="text-[9px] text-amber-600 dark:text-amber-400 font-bold bg-amber-50 dark:bg-amber-950 border border-amber-200 dark:border-amber-800 px-1 py-[1px] rounded mt-0.5"><i class="fa-solid fa-bolt mr-0.5"></i>${shortMomMap[n.key]}</span>` : (currentInterpretation === 'ekacittakkhanika' ? `<span class="text-[9px] text-indigo-600 dark:text-indigo-400 font-bold bg-indigo-50 dark:bg-indigo-950 border border-indigo-200 dark:border-indigo-800 px-1 py-[1px] rounded mt-0.5"><i class="fa-solid fa-microscope mr-0.5"></i>${shortEkaMap[n.key]}</span>` : '')}
+                            ${currentInterpretation === 'momentary' ? `<span class="text-[10px] text-amber-600 dark:text-amber-400 font-bold bg-amber-50 dark:bg-amber-950 border border-amber-200 dark:border-amber-800 px-1 py-[1px] rounded mt-0.5"><i class="fa-solid fa-bolt mr-0.5"></i>${shortMomMap[n.key]}</span>` : (currentInterpretation === 'ekacittakkhanika' ? `<span class="text-[10px] text-indigo-600 dark:text-indigo-400 font-bold bg-indigo-50 dark:bg-indigo-950 border border-indigo-200 dark:border-indigo-800 px-1 py-[1px] rounded mt-0.5"><i class="fa-solid fa-microscope mr-0.5"></i>${shortEkaMap[n.key]}</span>` : '')}
                         </div>
-                        <span class="absolute -bottom-3 bg-white dark:bg-slate-800 text-[9px] px-1.5 py-0.5 rounded-full border ${vInfo.border} ${vInfo.color} font-bold shadow-sm whitespace-nowrap">${vInfo.name}</span>
+                        <span class="absolute -bottom-3 bg-white dark:bg-slate-800 text-[10px] px-1.5 py-0.5 rounded-full border ${vInfo.border} ${vInfo.color} font-bold shadow-sm whitespace-nowrap">${vInfo.name}</span>
                     </div>
                     <div class="circle-arrow text-slate-300 dark:text-slate-600 flex flex-col items-center justify-center text-xs group" style="top: ${arrowTop}%; left: ${arrowLeft}%; transform: translate(-50%, -50%) rotate(${arrowRotation}deg); transition-delay: ${(circleDelayIndex * 0.4) + 0.2}s">
                         <div class="circle-kbd flex flex-col items-center justify-center gap-0.5 cursor-pointer" role="button" tabindex="0" aria-label="ပစ္စယ ${n.paccaya || 'အာသဝ'} — အသေးစိတ် ကြည့်ရန်" title="${n.paccaya || 'အာသဝ'} (အသေးစိတ်ကြည့်ရန် နှိပ်ပါ)" onclick="openPaccayaModal('${n.key}'); event.stopPropagation();" style="transform: rotate(-${arrowRotation}deg); pointer-events: auto;">
                             <i class="fa-solid fa-chevron-right text-slate-400 dark:text-slate-500 text-sm group-hover:text-sky-500 group-hover:scale-125 transition-all" style="--idx: ${i}; transform: rotate(${arrowRotation}deg);"></i>
-                            ${n.paccaya ? `<span class="text-[9px] leading-[1.2] text-center bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-mono font-bold px-1.5 py-0.5 rounded-md border border-slate-300 dark:border-slate-600 shadow-sm max-w-[76px] group-hover:bg-slate-100 dark:group-hover:bg-slate-700">${n.paccaya.replace(/၊ /g, '၊<br/>')}</span>` : ''}
+                            ${n.paccaya ? `<span class="text-[10px] leading-[1.2] text-center bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-mono font-bold px-1.5 py-0.5 rounded-md border border-slate-300 dark:border-slate-600 shadow-sm max-w-[76px] group-hover:bg-slate-100 dark:group-hover:bg-slate-700">${n.paccaya.replace(/၊ /g, '၊<br/>')}</span>` : ''}
                         </div>
                     </div>
                 `;
@@ -1348,7 +1393,7 @@
                 { name: '၃။ ဝိညာဏ် <i class="fa-solid fa-arrow-right text-xs mx-1 text-slate-400"></i> နာမ်ရုပ်', groups: ['sahajata', 'anantara', 'upanissaya', 'ahara', 'indriya', 'kamma'] },
                 { name: '၄။ နာမ်ရုပ် <i class="fa-solid fa-arrow-right text-xs mx-1 text-slate-400"></i> သဠာယတန', groups: ['sahajata', 'purejata', 'pacchajata', 'ahara', 'indriya'] },
                 { name: '၅။ သဠာယတန <i class="fa-solid fa-arrow-right text-xs mx-1 text-slate-400"></i> ဖဿ', groups: ['sahajata', 'purejata', 'upanissaya', 'indriya'] },
-                { name: '၆။ ဖဿ <i class="fa-solid fa-arrow-right text-xs mx-1 text-slate-400"></i> ဝေဒနာ', groups: ['sahajata', 'purejata', 'pacchajata', 'ahara', 'indriya'] },
+                { name: '၆။ ဖဿ <i class="fa-solid fa-arrow-right text-xs mx-1 text-slate-400"></i> ဝေဒနာ', groups: ['sahajata', 'ahara', 'upanissaya'] },
                 { name: '၇။ ဝေဒနာ <i class="fa-solid fa-arrow-right text-xs mx-1 text-slate-400"></i> တဏှာ', groups: ['arammana', 'upanissaya', 'sahajata'] },
                 { name: '၈။ တဏှာ <i class="fa-solid fa-arrow-right text-xs mx-1 text-slate-400"></i> ဥပါဒါန်', groups: ['sahajata', 'arammana', 'upanissaya'] },
                 { name: '၉။ ဥပါဒါန် <i class="fa-solid fa-arrow-right text-xs mx-1 text-slate-400"></i> ဘဝ', groups: ['sahajata', 'upanissaya'] },
